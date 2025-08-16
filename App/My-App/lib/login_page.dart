@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'pages/signup_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
+
   @override
   State<LoginPage> createState() => _LoginPageState();
 }
@@ -146,7 +148,15 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       const SizedBox(width: 12),
                       ElevatedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          // เมื่อคลิกปุ่มสมัครลงทะเบียน จะไปหน้าลงทะเบียน
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const SignUpPage(),
+                            ),
+                          );
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: kPrimary,
                           elevation: 4,
@@ -159,7 +169,7 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                         ),
                         child: const Text(
-                          'สมัครสมาชิก',
+                          'ลงทะเบียน',
                           style: TextStyle(
                             fontWeight: FontWeight.w600,
                             color: Colors.white, // เปลี่ยนสีข้อความเป็นสีขาว

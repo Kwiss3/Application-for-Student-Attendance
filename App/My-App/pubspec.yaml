@@ -4,19 +4,18 @@ publish_to: 'none'
 version: 0.1.0
 
 environment:
-  sdk: ">=3.8.1 <4.0.0"
+  sdk: ">=3.8.0 <4.0.0"   # ใช้ช่วงเวอร์ชัน แทน ^
 
 dependencies:
   flutter:
     sdk: flutter
+  qr_code_scanner: ^0.5.2  # เปลี่ยนเป็นเวอร์ชันที่รองรับ
+
 
 dev_dependencies:
-  flutter_test:
-    sdk: flutter
-  flutter_lints: ^5.0.0
+  flutter_lints: ^6.0.0  # ใช้เวอร์ชันล่าสุด
 
 flutter:
   uses-material-design: true
   assets:
     - assets/
-

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../login_page.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
@@ -88,6 +89,16 @@ class _SignUpPageState extends State<SignUpPage> {
     final size = MediaQuery.of(context).size;
 
     return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false, // ปิดการแสดงปุ่ม back ที่อัตโนมัติ
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () {
+            Navigator.pop(context); // ใช้ pop เพื่อย้อนกลับไปหน้าล็อกอิน
+          },
+        ),
+        title: const Text('สมัครสมาชิก'),
+      ),
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Stack(
@@ -362,7 +373,15 @@ class _SignUpPageState extends State<SignUpPage> {
                   child: SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: () => Navigator.of(context).maybePop(),
+                      onPressed: () {
+                        // เปลี่ยนกลับไปที่หน้าล็อกอิน
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const LoginPage(),
+                          ),
+                        );
+                      },
                       style: ElevatedButton.styleFrom(
                         elevation: 2,
                         padding: const EdgeInsets.symmetric(vertical: 14),
